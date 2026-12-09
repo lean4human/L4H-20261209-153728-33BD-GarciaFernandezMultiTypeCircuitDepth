@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Four types and a length equal to the type count are included. Eight types describes the extent of the reported studies.",
+      "clause": "chain-and-period",
+      "conclusion": "The minimum equality is asserted for each admissible pair of chain length and type count.",
+      "definitions": "The number of distinct labels is the type count and the period is the gate list for a single t(κ).",
+      "dependencies": "The opening of §3.3.3 fixes the period. Equations (35) and (47) set its gate order for the two endpoint choices.",
+      "hypotheses": "The phrase “Beyond nθ = 3” excludes smaller type counts. Occurrence of every type requires at least one site for each type.",
+      "nonvacuity": "At length four, labels 1, 2, 3, 0 from the first through the last site give a legal placement.",
+      "quantifiers": "The outer binders cover every natural chain length and type count satisfying 3 < nθ and nθ ≤ N.",
+      "scope_and_credit": "The domain derives from the first bullet of García Fernández, Paletta, and Retore’s §3.3.3 and the open-chain construction preceding it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At equal chain length and label count, each label occurs once. Either signed label can occupy the last site.",
+      "clause": "admissible-placement",
+      "conclusion": "Placements and their multiplicities can vary within the feasible-depth set at fixed chain length and label count.",
+      "definitions": "Labels zero and one stand for κ and −κ. The other labels stand for mutually distinct new types. Values outside the physical chain do not affect the circuit.",
+      "dependencies": "Footnote 14 excludes the third type at site N. Equations (36) and (48) permit arbitrary earlier site values, extending that restriction to any added type.",
+      "hypotheses": "Surjectivity includes both signed labels, and the last site has a signed label so that its equal-argument factor is regular.",
+      "nonvacuity": "An enumeration using every label with a signed label at the last site, plus repetitions for any surplus sites, satisfies the placement.",
+      "quantifiers": "Every physical site has a label below the type count and every such label occurs at some physical site.",
+      "scope_and_credit": "The base pair and added types come from the original construction. The frozen domain takes its minimum over all assignments of the fixed number of labels.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An extra label before the endpoint produces both bulk factors on its bond. Neither sweep includes a bond starting at site N.",
+      "clause": "gate-order",
+      "conclusion": "Acting from right to left in (40) and (51) gives a descending sweep, the right boundary gate, then an ascending sweep. The left boundary acts first for κ and last for −κ.",
+      "definitions": "Each bond support is {j, j + 1}, as defined in the Target. The right boundary has support {1} and the left boundary has support {N}.",
+      "dependencies": "The expanded products (40) and (51) establish time order even with arbitrary earlier inhomogeneities. Regularity supplies the scalar reduction.",
+      "hypotheses": "Regularity replaces equal-argument checked R factors by scalar identities. The endpoint label selects the product in (35) or (47).",
+      "nonvacuity": "Both boundaries occur in the ordered list. Each bond retains at least one factor because a label cannot be both zero and one.",
+      "quantifiers": "Each pass visits bonds starting at sites one through N minus one, retaining a gate when its spectral arguments differ.",
+      "scope_and_credit": "The two ordered lists are the supports of the elementary factors in the authors’ Lemmas 1 and 2 for the extended placement domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The index bounds make both list positions valid. The two boundary gates ensure that zero layers cannot implement an eligible circuit.",
+      "clause": "gate-layers",
+      "conclusion": "A bound d is feasible when every assigned layer is below d and all overlap constraints hold.",
+      "definitions": "The intersection of two supports is nonempty exactly when the gates share a physical site. The Target compares that intersection for each pair.",
+      "dependencies": "The first paragraph on p. 19 defines depth via sequential gate layers. Section 3.3.2 distinguishes actual from effective depth.",
+      "hypotheses": "The disjoint-support commutation convention of §3.1.2 allows parallel layers for disjoint gates and preserves the order on each site.",
+      "nonvacuity": "Assigning the list index as the layer always yields a valid finite schedule with one gate per layer.",
+      "quantifiers": "The layer function gives a bounded natural layer to every valid gate index. All ordered pairs with shared sites must have strictly increasing layer numbers.",
+      "scope_and_credit": "This gate order and depth convention tracks the individual factors of the authors’ construction before grouping effective boundary gates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On the quantified domain the proposed value is at least six, so natural subtraction in the target agrees with the displayed formula.",
+      "clause": "least-feasible-depth",
+      "conclusion": "Membership supplies attainment with at most the conjectured layers. Minimality excludes all smaller schedules and therefore makes the attainment exact.",
+      "definitions": "IsLeast asserts membership of the given element and that it is at most every feasible layer bound.",
+      "dependencies": "The minimum uses the placement, support list, and scheduling definitions. The geometry assertions in the other bullets are separate.",
+      "hypotheses": "Both placement admissibility and schedule validity constrain each witness in the same feasible-depth set.",
+      "nonvacuity": "Every admissible placement has a finite schedule, so there is a feasible bound independently of whether the conjectured equality holds.",
+      "quantifiers": "For each outer pair of length and type count, feasibility ranges over natural layer bounds with some admissible placement and schedule.",
+      "scope_and_credit": "The registered proposition is the authors’ asserted equality. The reported studies and example motivate it, and a counterexample would establish its negation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd54dfd53e2572012c4e20560466e508bd634c8845018b2a617f8f0f292405cd",
+  "repository": "lean4human/L4H-20261209-153728-33BD-GarciaFernandezMultiTypeCircuitDepth",
+  "reviewer_operation": "site-review-Vr7zjNif5mvSerZxPnpdJQGiWvuEAaGzhAf0_ApVs9g",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first bullet is a complete numerical claim for the one-transfer-matrix period. The correspondence covers the domain, distinct type count and endpoint condition, both regularity-filtered gate sweeps and their boundary gates, the layer constraints, and both obligations in the least-depth equality. The later geometry claims have their own source coordinates.",
+  "source_digest": "c7ea9c81bc5ca2220c46b8d6ab43e9eaac9082207dde9995b09c77f056e79c9d",
+  "target_id": "proposition"
+}

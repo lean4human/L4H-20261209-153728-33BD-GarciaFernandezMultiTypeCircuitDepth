@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every open chain length $N$ and every $4\\le n_\\theta\\le N$, consider the circuits for one period $M=t(\\kappa)$ with exactly $n_\\theta$ distinct inhomogeneity types.",
+      "id": "chain-and-period",
+      "lean_fragment": "  ∀ N nθ : ℕ, 3 < nθ → nθ ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $n_\\theta$ types include $\\kappa$ and $-\\kappa$, and each type must appear at least once. The last site has $\\theta_N=\\kappa$ or $\\theta_N=-\\kappa$, as in the transfer-matrix products of Lemmas 1 and 2 and the endpoint convention of §3.3.1. The minimum ranges over placements and multiplicities at fixed $N$ and $n_\\theta$.",
+      "id": "admissible-placement",
+      "lean_fragment": "def garciaFernandezMultiTypePlacement (N n : ℕ) (theta : ℕ → ℕ) : Prop :=\n  (∀ i : ℕ, 1 ≤ i → i ≤ N → theta i < n) ∧\n  (∀ a : ℕ, a < n → ∃ i : ℕ, 1 ≤ i ∧ i ≤ N ∧ theta i = a) ∧\n  (theta N = 0 ∨ theta N = 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In time order, first run $\\widetilde K_N^L$ if $\\theta_N=\\kappa$. Run the gates $\\check R_{j,j+1}(\\theta_j,-\\kappa)$ in decreasing order of $j$ for $1\\le j<N$ with $\\theta_j\\ne-\\kappa$, then $K_1^R$, then $\\check R_{j,j+1}(\\kappa,\\theta_j)$ in increasing order of $j$ for $1\\le j<N$ with $\\theta_j\\ne\\kappa$. Run $\\widetilde K_N^L$ last if $\\theta_N=-\\kappa$. Regularity removes equal-argument bulk factors up to scalars.",
+      "id": "gate-order",
+      "lean_fragment": "def garciaFernandezMultiTypeCircuit (N : ℕ) (theta : ℕ → ℕ) : List (Finset ℕ) :=\n  let bonds := List.range' 1 (N - 1)\n  let descending :=\n    ((bonds.filter fun j => decide (theta j ≠ 1)).reverse).map garciaFernandezMultiTypeBond\n  let ascending :=\n    (bonds.filter fun j => decide (theta j ≠ 0)).map garciaFernandezMultiTypeBond\n  let middle : List (Finset ℕ) := descending ++ [{1}] ++ ascending\n  if theta N = 0 then [{N}] ++ middle else middle ++ [{N}]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The boundary gates act on single sites $N$ and $1$, and the bulk gates act on adjacent pairs. Gates with disjoint supports may share a layer. Gates that share a site preserve their order in distinct layers. Depth counts these fundamental gate layers before any grouping into effective boundary gates.",
+      "id": "gate-layers",
+      "lean_fragment": "def garciaFernandezMultiTypeRunsIn (gates : List (Finset ℕ)) (d : ℕ) : Prop :=\n  ∃ layer : ℕ → ℕ,\n    (∀ i < gates.length, layer i < d) ∧\n    ∀ j < gates.length, ∀ i < j,\n      (gates.getD i ∅ ∩ gates.getD j ∅).Nonempty → layer i < layer j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is the minimum depth over the admissible placements equal to $2n_\\theta-2$? Equivalently, can some placement be scheduled in $2n_\\theta-2$ layers, and does every admissible placement require at least that many layers?",
+      "id": "least-feasible-depth",
+      "lean_fragment": "    IsLeast\n      {d : ℕ | ∃ theta : ℕ → ℕ, garciaFernandezMultiTypePlacement N nθ theta ∧\n        garciaFernandezMultiTypeRunsIn (garciaFernandezMultiTypeCircuit N theta) d}\n      (2 * nθ - 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-cd5286d5f2c6bf86fbbc2652533299022188f5cb",
+  "reading": {
+    "en": {
+      "contribution": "The formalization records the ordered gate supports for $M=t(\\kappa)$ and uses the least feasible layer count to express both the lower bound across placements and attainment by some placement.",
+      "credit": "Miguel García Fernández, Chiara Paletta, and Ana L. Retore posed the conjecture in the first bullet of §3.3.3, p. 32, of arXiv:2607.02093v1, posted on 2 July 2026. They report studying cases with up to eight types and point to a four-type example.",
+      "motivation": "The authors ask how much parallel depth is needed for one step of the open-chain transfer-matrix circuit when more inhomogeneity types are available. The staggered two-type and alternating three-type circuits motivate the conjectured depth $2n_\\theta-2$.",
+      "statement": "For every open chain length $N$ and every $4\\le n_\\theta\\le N$, consider the circuits for one period $M=t(\\kappa)$ with exactly $n_\\theta$ distinct inhomogeneity types. Is the minimum depth over the admissible placements equal to $2n_\\theta-2$? Equivalently, can some placement be scheduled in $2n_\\theta-2$ layers, and does every admissible placement require at least that many layers?",
+      "title": "García Fernández–Paletta–Retore’s depth conjecture for more than three inhomogeneity types"
+    },
+    "zh": {
+      "contribution": "形式化把 $M=t(\\kappa)$ 的门序写成单点和相邻格点对的支撑列表，用最小可行层数同时表达全体摆放的下界及至少一种摆放达到该界。",
+      "credit": "Miguel García Fernández、Chiara Paletta 和 Ana L. Retore 在 2026 年 7 月 2 日的 arXiv:2607.02093v1 第 32 页第 3.3.3 节第一条提出该猜想。原文报告了最多八种参数的考察并指出一个四类型示例。",
+      "motivation": "原文从两类参数交错的深度二电路和三类参数交错的深度四电路出发，追问增加非均匀参数种类后，开放链单周期电路的最小并行深度是否等于 $2n_\\theta-2$。",
+      "statement": "对每个开放链长度 $N$ 和每个 $4\\le n_\\theta\\le N$，考虑恰有 $n_\\theta$ 种不同非均匀参数、单周期演化为 $M=t(\\kappa)$ 的电路。所有允许摆放中的最小深度是否等于 $2n_\\theta-2$？也就是说，是否存在一种摆放可在 $2n_\\theta-2$ 层内实现，并且每一种允许的摆放都至少需要这么多层？",
+      "title": "García Fernández、Paletta 与 Retore 关于超过三种非均匀参数的最小电路深度猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-153728-33BD-GarciaFernandezMultiTypeCircuitDepth",
+  "review_scope": {
+    "boundary_cases": "The first type count is four, and a chain with as many sites as types is included. Both signed last-site choices are admitted and handled by the circuit.",
+    "correspondence": {
+      "conclusion": "IsLeast asserts a schedule at the conjectured depth and the lower bound on every feasible layer count across all admissible placements.",
+      "correspondence": "The placement domain, ordered gates, scheduling conditions, and both sides of the minimum equality each have an exact anchor in the frozen text and Lean.",
+      "definitions": "The circuit is the ordered list of supports of the boundary gates and regularity-filtered bulk factors in (35) and (47). Gate layers increase along each pair of supports with nonempty intersection.",
+      "hypotheses": "The construction extends the two signed base types and uses the endpoint convention of §3.3.1 and footnote 14. The target requires $4\\le n_\\theta\\le N$ and at least one occurrence of every label.",
+      "reviewer": "site-review-Vr7zjNif5mvSerZxPnpdJQGiWvuEAaGzhAf0_ApVs9g",
+      "scope": "The first bullet concerns depth in fundamental gates. The next two bullets concern the families and construction of geometries. Section 3.3.2 uses a distinct effective-depth convention.",
+      "source_statement": "The first bullet of §3.3.3, p. 32, conjectures $d=2n_\\theta-2$ beyond three types for an open chain with $M=t(\\kappa)$."
+    },
+    "dependencies": "The statement uses regularity and the disjoint-support scheduling convention of the source. The Lean definitions use Mathlib and apply to the formal supports without evaluating any specific matrix.",
+    "domains": "Chain length, type count, sites, and layers use natural numbers. Physical site indices begin at one and the layer indices begin at zero. The type labels are the natural numbers below the type count.",
+    "nonvacuity": "Place each label once within the chain with label zero at the last site. Repeat a label to fill surplus sites. Assign each gate its list index as its layer to obtain a finite schedule.",
+    "preparer": "site-publication-cd5286d5f2c6bf86fbbc2652533299022188f5cb",
+    "reviewer": "site-review-Vr7zjNif5mvSerZxPnpdJQGiWvuEAaGzhAf0_ApVs9g",
+    "source_sha256": "c7ea9c81bc5ca2220c46b8d6ab43e9eaac9082207dde9995b09c77f056e79c9d",
+    "target_digest": "431b9a496eb64029bfd3ba6f7d6076ac552d1ca9812065c9e8f266c4f2ab0a3d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Miguel García Fernández",
+      "Chiara Paletta",
+      "Ana L. Retore"
+    ],
+    "locator": "§3.3.3, printed and PDF p. 32, the words “Beyond nθ = 3” and the first bullet.",
+    "path": "README.md",
+    "prior_credit": "García Fernández, Paletta, and Retore describe depth 2 for the two-type brickwork circuit and depth 4 for three types. For more than three types they report studying cases up to eight types and point to a four-type notebook example.",
+    "revision": "cd5286d5f2c6bf86fbbc2652533299022188f5cb",
+    "sha256": "c7ea9c81bc5ca2220c46b8d6ab43e9eaac9082207dde9995b09c77f056e79c9d"
+  },
+  "source_digest": "c7ea9c81bc5ca2220c46b8d6ab43e9eaac9082207dde9995b09c77f056e79c9d",
+  "sources": {
+    "README.md": {
+      "sha256": "c7ea9c81bc5ca2220c46b8d6ab43e9eaac9082207dde9995b09c77f056e79c9d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Labels 0 and 1 denote κ and −κ. Every label below n appears on the chain. -/\ndef garciaFernandezMultiTypePlacement (N n : ℕ) (theta : ℕ → ℕ) : Prop :=\n  (∀ i : ℕ, 1 ≤ i → i ≤ N → theta i < n) ∧\n  (∀ a : ℕ, a < n → ∃ i : ℕ, 1 ≤ i ∧ i ≤ N ∧ theta i = a) ∧\n  (theta N = 0 ∨ theta N = 1)\n\n/-- The support of the gate acting on the bond from j to j + 1. -/\ndef garciaFernandezMultiTypeBond (j : ℕ) : Finset ℕ := {j, j + 1}\n\n/-- Gate supports in time order from (35) and (47), with the scalar factors removed. -/\ndef garciaFernandezMultiTypeCircuit (N : ℕ) (theta : ℕ → ℕ) : List (Finset ℕ) :=\n  let bonds := List.range' 1 (N - 1)\n  let descending :=\n    ((bonds.filter fun j => decide (theta j ≠ 1)).reverse).map garciaFernandezMultiTypeBond\n  let ascending :=\n    (bonds.filter fun j => decide (theta j ≠ 0)).map garciaFernandezMultiTypeBond\n  let middle : List (Finset ℕ) := descending ++ [{1}] ++ ascending\n  if theta N = 0 then [{N}] ++ middle else middle ++ [{N}]\n\n/-- A layer assignment preserves the order of every pair of gates with a shared site. -/\ndef garciaFernandezMultiTypeRunsIn (gates : List (Finset ℕ)) (d : ℕ) : Prop :=\n  ∃ layer : ℕ → ℕ,\n    (∀ i < gates.length, layer i < d) ∧\n    ∀ j < gates.length, ∀ i < j,\n      (gates.getD i ∅ ∩ gates.getD j ∅).Nonempty → layer i < layer j\n\n/-- The first depth conjecture in §3.3.3 of arXiv:2607.02093v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ N nθ : ℕ, 3 < nθ → nθ ≤ N →\n    IsLeast\n      {d : ℕ | ∃ theta : ℕ → ℕ, garciaFernandezMultiTypePlacement N nθ theta ∧\n        garciaFernandezMultiTypeRunsIn (garciaFernandezMultiTypeCircuit N theta) d}\n      (2 * nθ - 2)\n",
+    "state": "preparing",
+    "target_digest": "431b9a496eb64029bfd3ba6f7d6076ac552d1ca9812065c9e8f266c4f2ab0a3d"
+  },
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "该猜想询问，对每个允许的链长，转移矩阵电路可达到的最小并行深度是否由不同非均匀参数的种类数决定。"
         }
       },
+      "review": {
+        "boundary_cases": "The first type count is four, and a chain with as many sites as types is included. Both signed last-site choices are admitted and handled by the circuit.",
+        "correspondence": {
+          "conclusion": "IsLeast asserts a schedule at the conjectured depth and the lower bound on every feasible layer count across all admissible placements.",
+          "correspondence": "The placement domain, ordered gates, scheduling conditions, and both sides of the minimum equality each have an exact anchor in the frozen text and Lean.",
+          "definitions": "The circuit is the ordered list of supports of the boundary gates and regularity-filtered bulk factors in (35) and (47). Gate layers increase along each pair of supports with nonempty intersection.",
+          "hypotheses": "The construction extends the two signed base types and uses the endpoint convention of §3.3.1 and footnote 14. The target requires $4\\le n_\\theta\\le N$ and at least one occurrence of every label.",
+          "reviewer": "site-review-Vr7zjNif5mvSerZxPnpdJQGiWvuEAaGzhAf0_ApVs9g",
+          "scope": "The first bullet concerns depth in fundamental gates. The next two bullets concern the families and construction of geometries. Section 3.3.2 uses a distinct effective-depth convention.",
+          "source_statement": "The first bullet of §3.3.3, p. 32, conjectures $d=2n_\\theta-2$ beyond three types for an open chain with $M=t(\\kappa)$."
+        },
+        "dependencies": "The statement uses regularity and the disjoint-support scheduling convention of the source. The Lean definitions use Mathlib and apply to the formal supports without evaluating any specific matrix.",
+        "domains": "Chain length, type count, sites, and layers use natural numbers. Physical site indices begin at one and the layer indices begin at zero. The type labels are the natural numbers below the type count.",
+        "evidence": {
+          "audit_sha256": "495697e4f3ba7791695b91f61ec522e8275d4c7b0ca4d5ee47332feeebcf2b93",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dd54dfd53e2572012c4e20560466e508bd634c8845018b2a617f8f0f292405cd"
+        },
+        "nonvacuity": "Place each label once within the chain with label zero at the last site. Repeat a label to fill surplus sites. Assign each gate its list index as its layer to obtain a finite schedule.",
+        "preparer": "site-publication-cd5286d5f2c6bf86fbbc2652533299022188f5cb",
+        "reviewer": "site-review-Vr7zjNif5mvSerZxPnpdJQGiWvuEAaGzhAf0_ApVs9g",
+        "source_sha256": "c7ea9c81bc5ca2220c46b8d6ab43e9eaac9082207dde9995b09c77f056e79c9d",
+        "target_digest": "431b9a496eb64029bfd3ba6f7d6076ac552d1ca9812065c9e8f266c4f2ab0a3d"
+      },
       "source": {
         "authors": [
           "Miguel García Fernández",
@@ -36,7 +60,7 @@
         "revision": "cd5286d5f2c6bf86fbbc2652533299022188f5cb",
         "sha256": "c7ea9c81bc5ca2220c46b8d6ab43e9eaac9082207dde9995b09c77f056e79c9d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "431b9a496eb64029bfd3ba6f7d6076ac552d1ca9812065c9e8f266c4f2ab0a3d"
     }
   }
