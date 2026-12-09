@@ -9,5 +9,35 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-153728-33BD-GarciaFernandezMultiTypeCircuitDepth",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every open chain length $N$ and every $4\\le n_\\theta\\le N$, consider the circuits for one period $M=t(\\kappa)$ with exactly $n_\\theta$ distinct inhomogeneity types. Is the minimum depth over the admissible placements equal to $2n_\\theta-2$? Equivalently, can some placement be scheduled in $2n_\\theta-2$ layers, and does every admissible placement require at least that many layers?",
+          "title": "García Fernández–Paletta–Retore’s depth conjecture for more than three inhomogeneity types",
+          "value": "The conjecture asks whether the number of distinct inhomogeneity types fixes the best achievable parallel depth of the transfer-matrix circuit at every admissible chain length."
+        },
+        "zh": {
+          "statement": "对每个开放链长度 $N$ 和每个 $4\\le n_\\theta\\le N$，考虑恰有 $n_\\theta$ 种不同非均匀参数、单周期演化为 $M=t(\\kappa)$ 的电路。所有允许摆放中的最小深度是否等于 $2n_\\theta-2$？也就是说，是否存在一种摆放可在 $2n_\\theta-2$ 层内实现，并且每一种允许的摆放都至少需要这么多层？",
+          "title": "García Fernández、Paletta 与 Retore 关于超过三种非均匀参数的最小电路深度猜想",
+          "value": "该猜想询问，对每个允许的链长，转移矩阵电路可达到的最小并行深度是否由不同非均匀参数的种类数决定。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Miguel García Fernández",
+          "Chiara Paletta",
+          "Ana L. Retore"
+        ],
+        "locator": "§3.3.3, printed and PDF p. 32, the words “Beyond nθ = 3” and the first bullet.",
+        "path": "README.md",
+        "prior_credit": "García Fernández, Paletta, and Retore describe depth 2 for the two-type brickwork circuit and depth 4 for three types. For more than three types they report studying cases up to eight types and point to a four-type notebook example.",
+        "revision": "cd5286d5f2c6bf86fbbc2652533299022188f5cb",
+        "sha256": "c7ea9c81bc5ca2220c46b8d6ab43e9eaac9082207dde9995b09c77f056e79c9d"
+      },
+      "state": "preparing",
+      "target_digest": "431b9a496eb64029bfd3ba6f7d6076ac552d1ca9812065c9e8f266c4f2ab0a3d"
+    }
+  }
 }
